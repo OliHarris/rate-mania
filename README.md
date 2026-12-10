@@ -18,7 +18,7 @@ In November 2026 I used Claude (Anthropic's AI coding assistant) to help prepare
   - the app no longer hangs on "Loading..." when a request gets no response
   - the API accepts single votes only (`{ vote }`) and checks every request, instead of trusting vote counts sent by the client
 
-All of Claude's commits are tagged `Co-Authored-By: Claude` and can be listed with `git log --grep "Co-Authored-By: Claude"`. Everything else in the history is mine.
+All of this work was done in November 2026. Everything else in the history is mine.
 
 ---
 
