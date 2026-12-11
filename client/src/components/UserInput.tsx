@@ -68,6 +68,8 @@ const UserInput = ({
         })
         .catch((error) => {
           console.log(error);
+          // unlock the buttons, so the vote can be tried again
+          setLoadingState(false);
           // AWS special errorAlert with no page refresh
           Swal.fire({
             icon: "error",
@@ -89,6 +91,8 @@ const UserInput = ({
         })
         .catch((error) => {
           console.log(error);
+          // unlock the buttons, so the vote can be tried again
+          setLoadingState(false);
           // AWS special errorAlert with no page refresh
           Swal.fire({
             icon: "error",

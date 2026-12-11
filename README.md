@@ -10,15 +10,16 @@ I designed, built, tested and deployed it myself as a full-stack project. The fi
 
 I designed and built Rate-Mania myself: the React and TypeScript app, the process that builds the daily film list from Wikipedia, the UI and sharing features, the serverless API on AWS with MongoDB, and the Firebase hosting.
 
-In November 2026 I used Claude (Anthropic's AI coding assistant) to help prepare the project for my portfolio. Claude's contributions are limited to:
+In November and December 2026 I used Claude (Anthropic's AI coding assistant) to help prepare the project for my portfolio. Claude's contributions are limited to:
 
 - **The Jest test suite and the REST API handler tests**, written from my code.
 - **Documentation:** this README's layout, [docs/architecture.md](docs/architecture.md), and the link-preview share card.
-- **Two fixes I asked for:**
+- **Three fixes I asked for:**
   - the app no longer hangs on "Loading..." when a request gets no response
   - the API accepts single votes only (`{ vote }`) and checks every request, instead of trusting vote counts sent by the client
+  - the vote buttons unlock again after a failed vote, so "try again" works
 
-All of this work was done in November 2026. Everything else in the history is mine.
+All of this work was done in November and December 2026. Everything else in the history is mine.
 
 ---
 
