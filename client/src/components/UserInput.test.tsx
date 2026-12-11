@@ -122,6 +122,8 @@ describe("UserInput", () => {
       );
       expect(props.getRandomArticle).not.toHaveBeenCalled();
       expect(props.setLastVotedArticleTitle).not.toHaveBeenCalled();
+      // the buttons unlock again, so "try again" is possible
+      expect(props.setLoadingState).toHaveBeenLastCalledWith(false);
     });
   });
 
@@ -166,6 +168,8 @@ describe("UserInput", () => {
         )
       );
       expect(props.getRandomArticle).not.toHaveBeenCalled();
+      // the buttons unlock again, so "try again" is possible
+      expect(props.setLoadingState).toHaveBeenLastCalledWith(false);
     });
   });
 
