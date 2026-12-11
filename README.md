@@ -14,10 +14,14 @@ In November and December 2026 I used Claude (Anthropic's AI coding assistant) to
 
 - **The Jest test suite and the REST API handler tests**, written from my code.
 - **Documentation:** this README's layout, [docs/architecture.md](docs/architecture.md), and the link-preview share card.
-- **Three fixes I asked for:**
+- **Swapping the font:** the bundled Sony SST font isn't licensed for redistribution, so it's been replaced with the free Open Sans.
+- **Six fixes I asked for:**
   - the app no longer hangs on "Loading..." when a request gets no response
   - the API accepts single votes only (`{ vote }`) and checks every request, instead of trusting vote counts sent by the client
   - the vote buttons unlock again after a failed vote, so "try again" works
+  - when Wikipedia has no list for recent days, the app goes back up to a week and then shows an error, instead of retrying forever
+  - a film image that fails to load shows "No image" instead of a loader that never stops
+  - "Read more on Wikipedia" opens a new tab each time
 
 All of this work was done in November and December 2026. Everything else in the history is mine.
 
@@ -73,7 +77,7 @@ The `rest-api/` folder is a **Serverless Framework** project deployed to **AWS L
 
 ### Testing: Jest + React Testing Library
 
-- **58 tests across every component and the entry point**, with **100% coverage** of statements, branches, functions and lines. `npm run test` prints the coverage report.
+- **60 tests across every component and the entry point**, with **100% coverage** of statements, branches, functions and lines. `npm run test` prints the coverage report.
 - `App` is tested **through the page, the way a user would use it**: the Wikimedia, Wikipedia and backend responses are faked, so the tests cover the whole flow without touching the network:
   - building the daily list (batching, category filter, image fallback)
   - the 404 and 500 retries, and error alerts on network failure

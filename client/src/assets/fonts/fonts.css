@@ -1,23 +1,16 @@
+/* Open Sans (free, Apache License 2.0: see OpenSans/LICENSE.txt) */
 @font-face {
-  font-family: "SST W20 Light";
+  font-family: "OpenSans Light";
   font-weight: normal;
   font-style: normal;
-  src: url("../../assets/fonts/SST/SST-W20-Light.ttf"); /* IE9 Compat Modes */
-  src: local("SST W20 Light"), local("SST W20 Light"),
-    url("../../assets/fonts/SST/SST-W20-Light.ttf?#iefix")
-      format("embedded-opentype"),
-    /* IE6-IE8 */ url("../../assets/fonts/SST/SST-W20-Light.ttf")
-      format("truetype"); /* Safari, Android, iOS */
+  src: url("../../assets/fonts/OpenSans/OpenSans-Light.woff") format("woff"),
+    url("../../assets/fonts/OpenSans/OpenSans-Light.ttf") format("truetype");
 }
 
 @font-face {
-  font-family: "SST W20 Medium";
+  font-family: "OpenSans Regular";
   font-weight: normal;
   font-style: normal;
-  src: url("../../assets/fonts/SST/SST-W20-Medium.ttf"); /* IE9 Compat Modes */
-  src: local("SST W20 Medium"), local("SST W20 Medium"),
-    url("../../assets/fonts/SST/SST-W20-Medium.ttf?#iefix")
-      format("embedded-opentype"),
-    /* IE6-IE8 */ url("../../assets/fonts/SST/SST-W20-Medium.ttf")
-      format("truetype"); /* Safari, Android, iOS */
+  src: url("../../assets/fonts/OpenSans/OpenSans-Regular.woff") format("woff"),
+    url("../../assets/fonts/OpenSans/OpenSans-Regular.ttf") format("truetype");
 }

@@ -33,7 +33,8 @@ describe("WikiOutput", () => {
 
     const link = screen.getByRole("link", { name: "Read more on Wikipedia" });
     expect(link).toHaveAttribute("href", defaultProps.articleFullUrl);
-    expect(link).toHaveAttribute("target", "blank");
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", "noreferrer");
   });
 
   it("shows a loader and hides the image until it has loaded", () => {
@@ -53,6 +54,16 @@ describe("WikiOutput", () => {
     fireEvent.load(screen.getByAltText("Dune"));
 
     expect(setImageLoaded).toHaveBeenCalledWith(true);
+  });
+
+  it("shows 'No image' instead of the loader if the image fails to load", () => {
+    const { container } = renderWikiOutput({ imageLoaded: false });
+
+    fireEvent.error(screen.getByAltText("Dune"));
+
+    expect(screen.getByText("No image")).toBeInTheDocument();
+    expect(screen.queryByAltText("Dune")).toBeNull();
+    expect(container.querySelector(".loader")).toBeNull();
   });
 
   it("shows the image and removes the loader once loaded", () => {

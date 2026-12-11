@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 interface WikiOutputInterface {
   loadingState: boolean;
   articleImage: string;
@@ -17,11 +19,14 @@ const WikiOutput = ({
   articleExtract,
   articleFullUrl
 }: WikiOutputInterface) => {
+  // an image that fails to load shows "No image" instead of a never-ending loader
+  const [imageFailed, setImageFailed] = useState<boolean>(false);
+
   return (
     !loadingState && (
       <section id="wiki-output" className="row">
         <div className="small-12 large-4 columns">
-          {articleImage && (
+          {articleImage && !imageFailed && (
             <>
               {!imageLoaded && (
                 <div className="loader-frame">
@@ -35,6 +40,7 @@ const WikiOutput = ({
               <figure>
                 <img
                   onLoad={() => setImageLoaded(true)}
+                  onError={() => setImageFailed(true)}
                   style={{ display: imageLoaded ? "inline-block" : "none" }}
                   src={articleImage}
                   alt={articleTitle}
@@ -42,7 +48,7 @@ const WikiOutput = ({
               </figure>
             </>
           )}
-          {!articleImage && (
+          {(!articleImage || imageFailed) && (
             <div>
               <span className="h4">No image</span>
               <hr />
@@ -54,7 +60,12 @@ const WikiOutput = ({
             dangerouslySetInnerHTML={{ __html: articleExtract }}
           ></article>
           <hr />
-          <a className="h4" href={articleFullUrl} target="blank">
+          <a
+            className="h4"
+            href={articleFullUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
             Read more on Wikipedia
           </a>
         </div>
