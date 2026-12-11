@@ -168,7 +168,7 @@ const App = () => {
       }, 1000);
     });
 
-    const getAllWikiData = (date: Date) => {
+    const getAllWikiData = (date: Date, daysRewound = 0) => {
       const options: Intl.DateTimeFormatOptions = {
         weekday: undefined,
         year: "numeric",
@@ -390,11 +390,12 @@ const App = () => {
         .catch((error) => {
           console.log(error);
           // Wikipedia special error handling - try again with another day rewound if 404
-          if (error.response?.status === 404) {
-            const dateInstance = new Date();
-            // extract date from two days ago
-            dateInstance.setDate(dateInstance.getDate() - 2);
-            getAllWikiData(dateInstance);
+          // (up to a week back, then show the error instead of retrying forever)
+          if (error.response?.status === 404 && daysRewound < 6) {
+            const dateInstance = new Date(date);
+            // extract date from the day before the one that failed
+            dateInstance.setDate(dateInstance.getDate() - 1);
+            getAllWikiData(dateInstance, daysRewound + 1);
           } else {
             errorAlert();
           }

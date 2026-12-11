@@ -227,6 +227,28 @@ describe("App", () => {
       expect(topCalls[1]).toMatch(/\/2026\/03\/13$/);
     });
 
+    it("rewinds one more day for each 404, and shows the error after a week", async () => {
+      const api = mockWikiApi({ films, db });
+      api.overrides.topArticles = () => Promise.reject(httpError(404));
+      render(<App />);
+
+      await waitFor(() =>
+        expect(Swal.fire).toHaveBeenCalledWith(
+          expect.objectContaining({ icon: "error", title: "Something went wrong!" })
+        )
+      );
+      const topCalls = getCalls().filter((u) => u.startsWith("https://wikimedia.org/"));
+      expect(topCalls.map((u) => u.slice(-10))).toEqual([
+        "2026/03/14",
+        "2026/03/13",
+        "2026/03/12",
+        "2026/03/11",
+        "2026/03/10",
+        "2026/03/09",
+        "2026/03/08"
+      ]);
+    });
+
     it("shows an error alert and reloads if Wikimedia fails otherwise", async () => {
       const api = mockWikiApi({ films, db });
       api.overrides.topArticles = () => Promise.reject(httpError(503));
